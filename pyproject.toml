@@ -1,0 +1,61 @@
+[project]
+name = "tender-rag"
+version = "1.0.0"
+description = "Hybrid RAG service over a knowledge base with citation-grounded answers"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "pydantic==2.10.4",
+    "pydantic-settings==2.7.0",
+    "sqlalchemy[asyncio]==2.0.36",
+    "asyncpg==0.30.0",
+    "alembic==1.14.0",
+    "pgvector==0.3.6",
+    "arq==0.26.3",
+    "redis==5.2.1",
+    "httpx==0.28.1",
+    "python-multipart==0.0.20",
+    "structlog==24.4.0",
+    "pypdf==5.1.0",
+    "python-docx==1.1.2",
+    "sentence-transformers==3.3.1",
+    "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "ruff==0.8.4",
+    "black==24.10.0",
+    "mypy==1.14.0",
+    "types-PyYAML==6.0.12.20240917",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+ignore = ["B008"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+disallow_untyped_defs = true
+exclude = "(migrations|tests|eval)"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
