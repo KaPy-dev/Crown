@@ -27,9 +27,10 @@ RUN pip install \
 
 ARG EMBEDDING_MODEL=intfloat/multilingual-e5-small
 ARG PREFETCH_MODEL=1
-RUN if [ "$PREFETCH_MODEL" = "1" ]; then \
-      python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('${EMBEDDING_MODEL}', device='cpu')" ; \
-    fi
+RUN mkdir -p /opt/hf \
+    && if [ "$PREFETCH_MODEL" = "1" ]; then \
+         python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('${EMBEDDING_MODEL}', device='cpu')" ; \
+       fi
 
 FROM base AS runtime
 
